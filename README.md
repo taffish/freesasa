@@ -1,12 +1,39 @@
-# FreeSASA for TAFFISH
+# FreeSASA
 
-Calculate solvent-accessible surface area (SASA) from a PDB or mmCIF file without
-downloading a reference database. This package builds the official FreeSASA **2.1.4**
-CLI and the static C library for native Linux amd64 and arm64. TAFFISH package: `2.1.4-r1`.
+FreeSASA calculates solvent-accessible surface area from structures in PDB or mmCIF files.
 
-## Install and run
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Once this version appears in the TAFFISH Index, install it explicitly:
+**TAFFISH Tool** · `freesasa` · `2.1.4-r1` · [Upstream](https://freesasa.github.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/freesasa/2.1.4-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install freesasa 2.1.4-r1
+```
+
+## Quick Start
+
+Place the structure file `structure.pdb` in a writable directory and choose a fresh name for `areas.json`.
+
+```sh
+taf-freesasa-v2.1.4-r1 freesasa --format=json --depth=residue -o areas.json structure.pdb
+```
+
+Read `areas.json` for solvent-accessible surface areas by residue, in square angstroms.
+
+## Usage
+
+### Install and run
+
+Install the exact version from the TAFFISH Index:
 
 ```sh
 taf update
@@ -40,7 +67,17 @@ version. The explicit `freesasa` in the other examples selects the packaged exec
 From a source checkout the corresponding command is
 `taf run -- freesasa --format=json structure.pdb`.
 
-## Inputs, classifiers and outputs
+### TAFFISH help
+
+```sh
+taf-freesasa-v2.1.4-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/freesasa/2.1.4-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Inputs, classifiers and outputs
 
 - PDB is the default, including on stdin; select mmCIF with `--cif`.
 - No network cache, external database or model is required. ProtOr and NACCESS
@@ -56,7 +93,21 @@ From a source checkout the corresponding command is
   for Lee–Richards and sample points for Shrake–Rupley; values across algorithms
   need not be identical.
 
-## Backends and boundaries
+## Technical Details
+
+Release: [v2.1.4-r1](https://github.com/taffish/freesasa/tree/v2.1.4-r1) · [Package manifest](https://github.com/taffish/freesasa/blob/e9846372336266b3778218ce4efd6ebcf81289f9/taffish.toml) · Image: `ghcr.io/taffish/freesasa:2.1.4-r1`
+
+<details>
+<summary>Package overview</summary>
+
+Calculate solvent-accessible surface area (SASA) from a PDB or mmCIF file without
+downloading a reference database. This package builds the official FreeSASA **2.1.4**
+CLI and the static C library for native Linux amd64 and arm64. TAFFISH package: `2.1.4-r1`.
+
+</details>
+
+<details>
+<summary>Backends and boundaries</summary>
 
 The same analysis command works on all three backends from the input directory:
 
@@ -89,7 +140,15 @@ runs in the user's browser; the native CLI neither starts nor depends on it.
 PyMOL-style selection syntax does not require PyMOL. No GUI server, port or
 HTML report is part of this package.
 
-## Provenance, license and verification
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT; bundled Gemmi headers MPL-2.0 and PEGTL MIT.
+
+### Provenance, license and verification
 
 [Upstream release](https://github.com/mittinatten/freesasa/releases/tag/2.1.4) ·
 [CLI manual](https://freesasa.github.io/doxygen/CLI.html) ·
@@ -118,3 +177,7 @@ same headers/archive on both architectures and agreed with CLI output.
 Offline smoke covers source identity, linking, installed resources, both input
 types, structured output, algorithm choice and selections. It checks packaging
 and ordinary numerical invariants, not scientific accuracy on arbitrary inputs.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
