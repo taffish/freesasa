@@ -8,6 +8,10 @@ FreeSASA calculates solvent-accessible surface area from structures in PDB or mm
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+FreeSASA 2.1.4 includes the `freesasa` command for PDB and mmCIF structures, plus a C header and static library for an external Linux toolchain. Python bindings are separate. Use a fresh output name because the command may truncate a file before checking the input.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
