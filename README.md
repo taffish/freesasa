@@ -2,9 +2,14 @@
 
 FreeSASA calculates solvent-accessible surface area from structures in PDB or mmCIF files.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+FreeSASA is developed by the [FreeSASA project](https://freesasa.github.io/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `freesasa` · `2.1.4-r1` · [Upstream](https://freesasa.github.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/freesasa/2.1.4-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `freesasa` · `2.1.4-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/freesasa/2.1.4-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/freesasa) and [GHCR](https://github.com/taffish/freesasa/pkgs/container/freesasa).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
